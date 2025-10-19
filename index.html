@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💘 Trò chơi chọn lựa 💘</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive;
+      background: linear-gradient(135deg, #ffe6f7, #fff0f6);
+      text-align: center;
+      color: #c0392b;
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    h1 {
+      font-size: 2.4em;
+      margin-bottom: 20px;
+    }
+    .question {
+      font-size: 1.5em;
+      margin-bottom: 25px;
+      color: #e84393;
+      text-shadow: 1px 1px 5px #ffb6c1;
+    }
+    button {
+      margin: 10px;
+      padding: 14px 30px;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      font-size: 1.2em;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .yes {
+      background-color: #ff7675;
+      color: white;
+    }
+    .no {
+      background-color: #fab1a0;
+      color: white;
+      position: relative;
+    }
+    button:hover {
+      transform: scale(1.1);
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 1.3em;
+      color: #636e72;
+    }
+    .heart {
+      position: fixed;
+      width: 20px;
+      height: 20px;
+      background: #ff4d6d;
+      transform: rotate(-45deg);
+      animation: floatUp 4s linear infinite;
+    }
+    .heart::before, .heart::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #ff4d6d;
+      border-radius: 50%;
+    }
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { left: 10px; top: 0; }
+    @keyframes floatUp {
+      from { transform: translateY(0) rotate(-45deg); opacity: 1; }
+      to { transform: translateY(-800px) rotate(-45deg); opacity: 0; }
+    }
+    .end {
+      font-size: 2em;
+      color: #d63031;
+      margin-top: 20px;
+      animation: popIn 1s ease;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.5); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <h1>💘 Trò chơi chọn lựa 💘</h1>
+  <div class="question" id="question">Mày có thích tao không? 💞</div>
+  <div id="buttons">
+    <button class="yes" id="yesBtn">Có 💗</button>
+    <button class="no" id="noBtn">Không 😢</button>
+  </div>
+  <div id="result"></div>
+
+  <script>
+    const questions = [
+      "Em có thích anh không? 💞",
+      "Nếu thích rồi, em có muốn tao dắt đi ăn không 🍜?",
+      "Đi ăn xong, em có cho tao nắm tay hông 🥰?",
+      "Nắm tay rồi, cho tao hun nhẹ một cái được hông 😚?",
+      "Hehe, cuối cùng em làm người yêu tao nha 💖?"
+    ];
+    const answers = [
+      "Hehe tao biết mà 🥰",
+      "Yêu ghê 😍 ăn xong tao mời trà sữa luôn 💕",
+      "Trời ơi hạnh phúc quá 😭💞",
+      "Ui xỉu, em đáng yêu quá 😳💗",
+      "Anh yêu em nhiều lắm 💘"
+    ];
+
+    let index = 0;
+    const questionEl = document.getElementById("question");
+    const resultEl = document.getElementById("result");
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const buttonsDiv = document.getElementById("buttons");
+
+    noBtn.addEventListener("mouseover", () => {
+      noBtn.style.position = "absolute";
+      noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+      noBtn.style.top = Math.random() * (window.innerHeight - 100) + "px";
+    });
+
+    yesBtn.addEventListener("click", () => {
+      spawnHearts();
+      resultEl.textContent = answers[index];
+      index++;
+      if (index < questions.length) {
+        setTimeout(() => {
+          questionEl.textContent = questions[index];
+          resultEl.textContent = "";
+        }, 1200);
+      } else {
+        setTimeout(() => {
+          questionEl.textContent = "💘 Hết câu hỏi rồi 💘";
+          resultEl.innerHTML = "<div class='end'>Tao yêu mày 😍</div>";
+          buttonsDiv.style.display = "none"; // ẩn 2 nút
+          for (let i = 0; i < 50; i++) spawnHearts();
+        }, 1500);
+      }
+    });
+
+    function spawnHearts() {
+      for (let i = 0; i < 10; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = 2 + Math.random() * 3 + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+      }
+    }
+  </script>
+</body>
+</html>
